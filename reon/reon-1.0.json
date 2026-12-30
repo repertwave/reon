@@ -2,7 +2,7 @@
  "name": "REON",
  "version": "1.0",
  "full_name": "Repertwave Epoch Observation Network",
- "kind": "logistic regression on 347 HTML features, distilled from an image teacher (OpenCLIP ViT-L/14 embeddings of screenshots + logistic regression) and 1,014 human judgments",
+ "kind": "logistic regression on 347 HTML features, distilled from an image teacher (OpenCLIP ViT-L/14 embeddings of screenshots + logistic regression) and 1,014 judgments of one AI rater (vision-language model following written rules)",
  "trained": "2026-12-30",
  "labels": {
   "alt": "looks outdated",
@@ -19,7 +19,7 @@
    "blind_test": "36 of 39 correct (92 %)",
    "cross_validation": "89 % precision, 31 % recall"
   },
-  "test_set": "140 newly drawn German business websites, judged blind from screenshots by one rater; thresholds were fixed by cross-validation before looking at the test set"
+  "test_set": "140 newly drawn German business websites, judged blind from screenshots by one AI rater (not human); thresholds were fixed by cross-validation before looking at the test set"
  },
  "outputs": {
   "alt": {
