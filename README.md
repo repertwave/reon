@@ -1,8 +1,8 @@
 # REON 1.0 – Repertwave Epoch Observation Network
 
-REON tells from the HTML of a web page whether the website **looks outdated** or **looks modern**,
-the way a person would judge it from a screenshot. No browser, no screenshot, no network access:
-one HTML file in, one verdict out, in a few milliseconds.
+REON erkennt aus dem HTML einer Webseite, ob sie **veraltet wirkt** oder **modern wirkt**, so wie
+ein Mensch sie auf einem Bildschirmfoto einschätzen würde. Kein Browser, kein Bildschirmfoto, kein
+Netzwerk: eine HTML-Datei rein, ein Urteil raus, in wenigen Millisekunden.
 
 ```
 $ reon examples/old.html
@@ -18,55 +18,54 @@ modern  (outdated 0%, modern 97%)
   - HTML5
 ```
 
-Both example pages are invented.
+Beide Beispielseiten sind erfunden. Die Ausgabe ist auf Englisch (`outdated` = veraltet).
 
-## How well it works
+## Wie gut es funktioniert
 
-Measured on 140 German business websites that REON had never seen. Each one was judged blind
-from a screenshot as *outdated*, *okay* or *modern*.
+Gemessen an 140 Webseiten deutscher Betriebe, die REON vorher nie gesehen hat. Jede wurde blind
+anhand eines Bildschirmfotos bewertet: *veraltet*, *in Ordnung* oder *modern*.
 
-| Verdict | Threshold | Correct on the blind test | Cross-validation (1,014 judgments) |
+| Urteil | Schwelle | Richtig in der blinden Prüfung | Kreuzprüfung (1.014 Urteile) |
 |---|---|---|---|
-| looks outdated | 0.6 | **34 of 37 (92 %)** | 90 % precision, 36 % recall |
-| looks modern | 0.8 | **36 of 39 (92 %)** | 89 % precision, 31 % recall |
+| wirkt veraltet | 0,6 | **34 von 37 (92 %)** | 90 % Präzision, 36 % Trefferquote |
+| wirkt modern | 0,8 | **36 von 39 (92 %)** | 89 % Präzision, 31 % Trefferquote |
 
-Please read these numbers with their limits:
+Bitte die Zahlen mit ihren Grenzen lesen:
 
-- **REON is built to be right, not to be complete.** It only speaks when it is fairly sure. Most
-  pages get *no confident verdict*. It finds roughly a third of the pages that look outdated, and
-  a smaller share of the pages that look modern.
-- **One rater.** All human judgments come from one person. Taste differs; another rater would
-  move the numbers.
-- **Small test set.** With 37 and 39 hits, the true precision could plausibly be anywhere between
-  about 80 % and 97 %.
-- **German small-business websites.** Trained and tested on those. Other countries and other kinds
-  of sites (shops of large brands, web apps) may behave differently.
-- **The thresholds were fixed by cross-validation before looking at the test set.**
+- **REON soll richtig liegen, nicht vollständig sein.** Es urteilt nur, wenn es sich ziemlich
+  sicher ist. Die meisten Seiten bekommen *kein sicheres Urteil*. Es findet etwa ein Drittel der
+  Seiten, die veraltet wirken, und einen kleineren Teil der modernen.
+- **Ein Prüfer.** Alle Urteile stammen von einer Person. Geschmack ist verschieden; ein anderer
+  Prüfer würde die Zahlen verschieben.
+- **Kleine Prüfmenge.** Bei 37 und 39 Treffern kann die wahre Präzision zwischen etwa 80 % und
+  97 % liegen.
+- **Deutsche Webseiten kleiner Betriebe.** Darauf gelernt und geprüft. Andere Länder und andere
+  Arten von Seiten (große Marken, Web-Apps) können anders ausfallen.
+- **Die Schwellen standen fest, bevor die Prüfmenge angesehen wurde** (aus der Kreuzprüfung).
 
-A third verdict, *looks AI-generated*, reached only 72 to 80 % and is **not** included.
+Ein drittes Urteil, *wirkt KI-gemacht*, schaffte nur 72 bis 80 % und ist **nicht** enthalten.
 
-## What it is
+## Was es ist
 
-REON 1.0 is deliberately small: a logistic regression over 347 features of the HTML (tables used
-for layout, `<font>` tags, copyright year, viewport, CSS variables, modern image formats, build
-tools, fonts …). It learned from two sources:
+REON 1.0 ist bewusst klein: eine logistische Regression über 347 Merkmale des HTML (Tabellen als
+Seitenraster, `<font>`-Tags, Copyright-Jahr, Ansicht fürs Handy, CSS-Variablen, moderne
+Bildformate, Baukästen, Schriften …). Gelernt hat es aus zwei Quellen:
 
-1. **1,014 human judgments** of screenshots (outdated / okay / modern).
-2. **2,487 judgments of an image model**, the *teacher*: OpenCLIP ViT-L/14 embeddings of
-   screenshots with a logistic regression on top, trained on the same human judgments.
+1. **1.014 Urteile eines Menschen** über Bildschirmfotos (veraltet / in Ordnung / modern).
+2. **2.487 Urteile eines Bildmodells**, des *Lehrers*: OpenCLIP-ViT-L/14-Vektoren von
+   Bildschirmfotos mit einer logistischen Regression darauf, gelernt an denselben Urteilen.
 
-The teacher sees the page; REON only reads the code. This distillation is what makes REON fast
-enough to run on millions of pages. The teacher, the screenshots and the judged websites are not
-published.
+Der Lehrer sieht die Seite, REON liest nur den Code. Genau das macht REON schnell genug für
+Millionen Seiten. Lehrer, Bildschirmfotos und die bewerteten Webseiten sind nicht veröffentlicht.
 
-## Install and use
+## Installieren und nutzen
 
 ```bash
 pip install git+https://github.com/repertwave/reon
-reon page.html                      # a saved HTML file
-curl -s https://example.org | reon -  # from stdin
-reon --url https://example.org      # fetches exactly one page
-reon page.html --json               # machine-readable
+reon seite.html                       # eine gespeicherte HTML-Datei
+curl -s https://example.org | reon -  # über die Standardeingabe
+reon --url https://example.org        # ruft genau eine Seite ab
+reon seite.html --json                # für Programme
 ```
 
 ```python
@@ -76,32 +75,32 @@ assess(html)
 #  'reasons': [...], 'model': 'REON 1.0'}
 ```
 
-Only fetch pages you are allowed to fetch, and respect `robots.txt`. REON fetches nothing on its
-own.
+Ruf nur Seiten ab, die du abrufen darfst, und beachte die `robots.txt`. REON selbst ruft nichts
+von sich aus ab.
 
-## Data and privacy
+## Daten und Datenschutz
 
-The model file (`reon/reon-1.0.json`) contains only weights for named technical features such as
-`has_table` or `ff_verdana`. It contains no domains, no company or person names, no text from any
-website. Feature names with digits (versions, years) and rare features (on fewer than 1 % of the
-training pages) were removed before training.
+Die Modelldatei (`reon/reon-1.0.json`) enthält nur Gewichte für benannte technische Merkmale wie
+`has_table` oder `ff_verdana`. Sie enthält keine Domains, keine Firmen- oder Personennamen und
+keinen Text von Webseiten. Merkmale mit Ziffern (Versionen, Jahreszahlen) und seltene Merkmale
+(auf weniger als 1 % der Lernseiten) wurden vor dem Lernen entfernt.
 
-## License
+## Lizenz
 
-Code and weights: [CC BY-NC 4.0](LICENSE). Free for personal use, research and your own
-non-commercial workflow, with attribution "REON by Repertwave". For commercial use, please ask:
-repertwave.de.
+Code und Gewichte: [CC BY-NC 4.0](LICENSE). Frei für eigene Zwecke, Forschung und den eigenen,
+nicht-kommerziellen Arbeitsablauf, mit Nennung „REON von Repertwave“. Für kommerzielle Nutzung
+bitte fragen: repertwave.de.
 
-## About
+## Über Repertwave
 
-REON comes from [Repertwave](https://repertwave.de), which analyzes German company websites for web
-agencies and freelancers. In Repertwave, the same model marks pages as *Wirkt veraltet* or
-*Wirkt modern* and lets you filter by it. Model on Hugging Face:
+REON stammt von [Repertwave](https://repertwave.de). Repertwave wertet Webseiten deutscher
+Betriebe für Webagenturen und Freelancer aus. Dort markiert dasselbe Modell Seiten als
+„Wirkt veraltet“ oder „Wirkt modern“, und man kann danach filtern. Modell auf Hugging Face:
 [repertwave/reon-1.0](https://huggingface.co/repertwave/reon-1.0).
 
-### Kurz auf Deutsch
+### In English
 
-REON erkennt aus dem HTML einer Webseite, ob sie veraltet oder modern wirkt. Auf 140 neuen,
-blind bewerteten Webseiten lag es bei „veraltet“ in 34 von 37 Fällen richtig, bei „modern“ in
-36 von 39. Es urteilt nur, wenn es sich sicher ist. Nutzung frei für eigene, nicht-kommerzielle
-Zwecke (CC BY-NC 4.0).
+REON tells from a page's HTML whether a website looks outdated or modern. On 140 unseen, blindly
+judged German business websites it was right in 34 of 37 "outdated" and 36 of 39 "modern" calls.
+It only answers when it is confident. Free for non-commercial use (CC BY-NC 4.0). Full English
+model card: [huggingface.co/repertwave/reon-1.0](https://huggingface.co/repertwave/reon-1.0).
