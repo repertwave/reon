@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malerbetrieb Muster – Farbe für Ihr Zuhause</title>
+<meta name="description" content="Innen, Fassade, Tapete: Malerarbeiten in Musterstadt. Termin online anfragen.">
+<meta property="og:image" content="/og.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.example">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" crossorigin src="/assets/index-4f9a2c1e.js"></script>
+<link rel="stylesheet" href="/assets/index-b81d07aa.css">
+<style>
+:root { --ink: #0f172a; --accent: #2563eb; --radius: 1rem; }
+@font-face { font-family: "Inter"; src: url(/fonts/inter-var.woff2) format("woff2"); }
+body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); line-height: 1.6; }
+.hero { min-height: 100svh; display: grid; place-items: center; padding: clamp(2rem, 6vw, 6rem); }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.02em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.card { border-radius: var(--radius); box-shadow: 0 10px 30px rgb(0 0 0 / .08); transition: transform .2s; }
+.card:hover { transform: translateY(-4px); }
+header { position: sticky; top: 0; backdrop-filter: blur(12px); }
+img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e2e8f0; } }
+</style>
+</head>
+<body>
+<header><nav aria-label="Hauptmenü"><a href="/">Malerbetrieb Muster</a> <a href="/leistungen">Leistungen</a> <a href="/projekte">Projekte</a> <a href="/kontakt">Kontakt</a></nav></header>
+<main>
+<section class="hero">
+  <h1>Farbe, die bleibt.</h1>
+  <p>Innenräume, Fassaden und Tapeten in Musterstadt und Umgebung.</p>
+  <button type="button">Termin anfragen</button>
+</section>
+<section>
+  <h2>Leistungen</h2>
+  <div class="cards">
+    <article class="card"><picture><source srcset="/img/innen.avif" type="image/avif"><img src="/img/innen.webp" alt="Frisch gestrichenes Wohnzimmer" loading="lazy" decoding="async"></picture><h3>Innenräume</h3><p>Wände und Decken, staubarm und sauber abgedeckt.</p></article>
+    <article class="card"><picture><source srcset="/img/fassade.avif" type="image/avif"><img src="/img/fassade.webp" alt="Hausfassade nach dem Anstrich" loading="lazy" decoding="async"></picture><h3>Fassaden</h3><p>Schutz vor Wetter, mit Farbberatung vor Ort.</p></article>
+    <article class="card"><picture><source srcset="/img/tapete.avif" type="image/avif"><img src="/img/tapete.webp" alt="Tapezierte Wand mit Muster" loading="lazy" decoding="async"></picture><h3>Tapeten</h3><p>Vlies, Struktur oder Fototapete, sauber auf Stoß.</p></article>
+  </div>
+</section>
+</main>
+<footer><p>© 2026 Malerbetrieb Muster · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p></footer>
+</body>
+</html>
